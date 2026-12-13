@@ -35,7 +35,7 @@ class PostgreSQLTestContainerIT implements PostgreSQLTest, BaseTest {
 		Assertions.assertEquals(id, view.getId());
 		Assertions.assertEquals(name, view.getName());
 		var now = DateUtil.now();
-		log.info("currentTime, java: {}, mysql: {}", now, view.getCreateTime());
+		log.info("currentTime, java: {}, postgresql: {}", now, view.getCreateTime());
 		Assertions.assertTrue(DateUtil.equal(now, view.getCreateTime()));
 	}
 
