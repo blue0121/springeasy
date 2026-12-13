@@ -1,6 +1,6 @@
 package io.jutil.springeasy.redis.mutex;
 
-import io.jutil.springeasy.core.mutex.RenewSchedule;
+import io.jutil.springeasy.core.mutex.RenewScheduler;
 import io.jutil.springeasy.core.util.WaitUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -18,20 +18,20 @@ import java.util.function.Supplier;
 class RedisMutexImpl implements RedisMutex {
 	private final StringRedisTemplate redisTemplate;
 	private final String key;
-	private final RenewSchedule renewSchedule;
+	private final RenewScheduler renewScheduler;
 	private final int keepAliveSec;
 	private final int expireSec;
 	private final String instanceId;
 	private final RedisScript<Long> script;
 
 	public RedisMutexImpl(StringRedisTemplate redisTemplate, String key,
-	                      RenewSchedule renewSchedule) {
+	                      RenewScheduler renewScheduler) {
 		this.redisTemplate = redisTemplate;
 		this.key = key;
-		this.renewSchedule = renewSchedule;
-		this.keepAliveSec = renewSchedule.getKeepAliveSec();
-		this.expireSec = renewSchedule.getExpireSec();
-		this.instanceId = renewSchedule.getInstanceId();
+		this.renewScheduler = renewScheduler;
+		this.keepAliveSec = renewScheduler.getKeepAliveSec();
+		this.expireSec = renewScheduler.getExpireSec();
+		this.instanceId = renewScheduler.getInstanceId();
 		this.script = RedisScript.of("""
 				if redis.call('get', KEYS[1]) == ARGV[1] then
 				   return redis.call('del', KEYS[1])
@@ -72,7 +72,7 @@ class RedisMutexImpl implements RedisMutex {
 		if (!Boolean.TRUE.equals(success)) {
 			return false;
 		}
-		renewSchedule.startRenew(key);
+		renewScheduler.startRenew(key);
 		log.debug("RedisMutex lock, key: {}", key);
 		return true;
 	}

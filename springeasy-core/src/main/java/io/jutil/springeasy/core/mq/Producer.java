@@ -1,26 +1,18 @@
 package io.jutil.springeasy.core.mq;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
 import java.util.List;
 
 /**
  * @author Jin Zheng
- * @since 2024-05-16
+ * @since 2026-08-08
  */
 public interface Producer {
 
-	void publish(String topic, String message);
+	void send(@NonNull ProducerTopic topic, @NonNull String content);
 
-	void publish(String topic, List<String> messageList);
+	void send(@NonNull ProducerTopic topic, @Nullable List<String> contentList);
 
-	default void publishAsync(String topic, String message) {
-		this.publishAsync(topic, message, null);
-	}
-
-	void publishAsync(String topic, String message, ProducerListener listener);
-
-	default void publishAsync(String topic, List<String> messageList) {
-		this.publishAsync(topic, messageList, null);
-	}
-
-	void publishAsync(String topic, List<String> messageList, ProducerListener listener);
 }

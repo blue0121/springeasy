@@ -36,7 +36,7 @@ jobs:
         with:
           package-name: 'io.jutil.springeasy.springeasy-mybatis'
           package-type: 'maven'
-          min-versions-to-keep: ${{ env.KEEP_VERSIONS }}
+          min-versions-to-keep: 0
 
       - name: Cleanup springeasy-parent
         uses: actions/delete-package-versions@v5

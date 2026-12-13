@@ -1,13 +1,19 @@
 package io.jutil.springeasy.core.mq;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+import java.util.concurrent.ExecutorService;
+
 /**
  * @author Jin Zheng
- * @since 2024-05-17
+ * @since 2026-08-08
  */
 public interface Consumer {
 
-	void subscribe(String topic, ConsumerListener listener);
+	void subscribe(@NonNull ConsumerTopic topic, @NonNull ConsumerListener listener,
+	               @Nullable ExecutorService executor);
 
-	void unsubscribe(String topic);
+	void unsubscribe(@NonNull ConsumerTopic topic);
 
 }

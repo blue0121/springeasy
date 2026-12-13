@@ -88,6 +88,13 @@
 		</dependency>
 
 		<dependency>
+			<groupId>io.jutil.springeasy</groupId>
+			<artifactId>springeasy-core</artifactId>
+			<version>${revision}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-redis</artifactId>
 			<scope>test</scope>

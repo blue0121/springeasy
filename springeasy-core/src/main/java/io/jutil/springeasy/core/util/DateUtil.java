@@ -39,25 +39,25 @@ public class DateUtil {
 
 	@SuppressWarnings("java:S1221")
 	public static boolean equal(LocalDateTime time1, LocalDateTime time2) {
-		return equal(time1, time2, ChronoUnit.SECONDS);
+		return equal(time1, time2, 10, ChronoUnit.SECONDS);
 	}
 
 
 	@SuppressWarnings("java:S1221")
-	public static boolean equal(LocalDateTime time1, LocalDateTime time2, TemporalUnit unit) {
+	public static boolean equal(LocalDateTime time1, LocalDateTime time2, int value, TemporalUnit unit) {
 		var ts1 = time1.toInstant(ZoneOffset.UTC).toEpochMilli();
 		var ts2 = time2.toInstant(ZoneOffset.UTC).toEpochMilli();
-		return equal(ts1, ts2, unit);
+		return equal(ts1, ts2, value, unit);
 	}
 
 	@SuppressWarnings("java:S1221")
 	public static boolean equal(long time1, long time2) {
-		return equal(time1, time2, ChronoUnit.SECONDS);
+		return equal(time1, time2, 10, ChronoUnit.SECONDS);
 	}
 
 	@SuppressWarnings("java:S1221")
-	public static boolean equal(long time1, long time2, TemporalUnit unit) {
-		var in = unit.getDuration().toMillis();
+	public static boolean equal(long time1, long time2, int value, TemporalUnit unit) {
+		var in = unit.getDuration().toMillis() * value;
 		return Math.abs(time1 - time2) <= in;
 	}
 

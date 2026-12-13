@@ -22,7 +22,7 @@ class DateUtilTest {
 		Assertions.assertTrue(now.toInstant(ZoneOffset.UTC).toEpochMilli() > 0);
 	}
 
-	@CsvSource({"1,true", "999,true", "1000,true", "1001,false"})
+	@CsvSource({"1,true", "9999,true", "10000,true", "10001,false"})
 	@ParameterizedTest
 	void testEqual(int offset, boolean equal) {
 		var now = DateUtil.now();

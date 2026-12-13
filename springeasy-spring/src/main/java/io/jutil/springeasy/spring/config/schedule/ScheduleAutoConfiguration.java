@@ -1,8 +1,8 @@
 package io.jutil.springeasy.spring.config.schedule;
 
 import io.jutil.springeasy.core.mutex.MutexFactory;
-import io.jutil.springeasy.spring.schedule.CronScheduleJobFactoryBean;
-import io.jutil.springeasy.spring.schedule.SpringScheduleJob;
+import io.jutil.springeasy.spring.scheduler.CronScheduleJobFactoryBean;
+import io.jutil.springeasy.spring.scheduler.SpringSchedulerJob;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanFactory;
@@ -28,7 +28,7 @@ public class ScheduleAutoConfiguration implements BeanFactoryAware {
 
 	@Bean
 	public CronScheduleJobFactoryBean cronScheduleJob(ScheduleProperties prop,
-	                                                  List<SpringScheduleJob> jobList) {
+	                                                  List<SpringSchedulerJob> jobList) {
 		prop.check();
 		var mutexFactory = beanFactory.getBean(prop.getMutex(), MutexFactory.class);
 		log.info("MutexFactory is: {}", mutexFactory.getClass().getSimpleName());

@@ -1,74 +1,48 @@
 package io.jutil.springeasy.core.util;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
  * @author Jin Zheng
- * @since 2025-10-16
+ * @since 2025-09-28
  */
 class ListUtilTest {
 
-	final User u1 = User.create(1, 11, "name1");
-	final User u11 = User.create(11, 11, "name11");
-	final User u2 = User.create(2, 12, "name2");
-	final User u22 = User.create(22, 12, "name22");
-
 	@Test
-	void testMap() {
-		List<User> list = new ArrayList<>();
-		list.add(u1);
-		list.add(null);
-		list.add(u2);
-		var map = ListUtil.toMap(list, User::getId);
-		Assertions.assertEquals(2, map.size());
-		Assertions.assertSame(u1, map.get(1L));
-		Assertions.assertSame(u2, map.get(2L));
+	void testMergeList() {
+		List<Integer> list1 = List.of(1);
+		List<Integer> list2 = List.of(2);
+		List<Integer> list3 = List.of(3);
+		Assertions.assertEquals(3, ListUtil.count(list1, list2, list3));
+		List<Integer> list = ListUtil.mergeList(list1, list2, list3);
+		Assertions.assertEquals(3, list.size());
+		Assertions.assertEquals(List.of(1, 2, 3), list);
 	}
 
 	@Test
-	void testGroupMap() {
-		List<User> list = new ArrayList<>();
-		list.add(u1);
-		list.add(u11);
-		list.add(null);
-		list.add(u2);
-		list.add(u22);
-
-		var map = ListUtil.groupMap(list, User::getGroupId);
-		Assertions.assertEquals(2, map.size());
-
-		var l1 = map.get(11L);
-		Assertions.assertEquals(2, l1.size());
-		Assertions.assertSame(u1, l1.getFirst());
-		Assertions.assertSame(u11, l1.getLast());
-
-		var l2 = map.get(12L);
-		Assertions.assertEquals(2, l2.size());
-		Assertions.assertSame(u2, l2.getFirst());
-		Assertions.assertSame(u22, l2.getLast());
+	void testMergeList2() {
+		Assertions.assertEquals(0, ListUtil.count(null));
+		Assertions.assertEquals(0, ListUtil.count());
+		Assertions.assertTrue(ListUtil.mergeList(null).isEmpty());
+		Assertions.assertTrue(ListUtil.mergeList().isEmpty());
 	}
 
-	@Getter
-	@Setter
-	@NoArgsConstructor
-	static class User {
-		private long id;
-		private long groupId;
-		private String name;
+	@Test
+	void testMergeList3() {
+		List<Integer> list1 = List.of(1);
+		Assertions.assertEquals(1, ListUtil.count(list1, null));
+		List<Integer> list = ListUtil.mergeList(list1, null);
+		Assertions.assertEquals(1, list.size());
+		Assertions.assertEquals(List.of(1), list);
+	}
 
-		public static User create(long id, long groupId, String name) {
-			var user = new User();
-			user.setId(id);
-			user.setGroupId(groupId);
-			user.setName(name);
-			return user;
-		}
+	@Test
+	void testConvertTo() {
+		var list = List.of(1, 2, 3);
+		var result = ListUtil.convertTo(list, e -> e * 10);
+		Assertions.assertEquals(List.of(10, 20, 30), result);
 	}
 }

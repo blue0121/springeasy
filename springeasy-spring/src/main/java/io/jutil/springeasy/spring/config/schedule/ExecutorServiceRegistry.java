@@ -1,6 +1,6 @@
 package io.jutil.springeasy.spring.config.schedule;
 
-import io.jutil.springeasy.spring.schedule.ExecutorServiceFactoryBean;
+import io.jutil.springeasy.spring.scheduler.ExecutorServiceFactoryBean;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
 import org.springframework.beans.factory.support.RootBeanDefinition;

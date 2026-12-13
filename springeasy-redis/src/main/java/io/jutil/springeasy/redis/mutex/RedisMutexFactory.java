@@ -3,7 +3,7 @@ package io.jutil.springeasy.redis.mutex;
 import io.jutil.springeasy.core.mutex.Mutex;
 import io.jutil.springeasy.core.mutex.MutexFactory;
 import io.jutil.springeasy.core.mutex.MutexType;
-import io.jutil.springeasy.core.mutex.RenewSchedule;
+import io.jutil.springeasy.core.mutex.RenewScheduler;
 import io.jutil.springeasy.core.util.AssertUtil;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +25,7 @@ public class RedisMutexFactory implements MutexFactory, DisposableBean {
 	private final int keepAliveSec;
 	private final int expireSec;
 	private final String instanceId;
-	private final RenewSchedule schedule;
+	private final RenewScheduler schedule;
 
 	public RedisMutexFactory(StringRedisTemplate redisTemplate, String rootKey,
 	                         int keepAliveSec, int expireSec) {
@@ -38,7 +38,7 @@ public class RedisMutexFactory implements MutexFactory, DisposableBean {
 		this.keepAliveSec = keepAliveSec;
 		this.expireSec = expireSec;
 		this.instanceId = UUID.randomUUID().toString();
-		this.schedule = new RedisRenewSchedule(redisTemplate, instanceId,
+		this.schedule = new RedisRenewScheduler(redisTemplate, instanceId,
 				keepAliveSec, expireSec);
 	}
 

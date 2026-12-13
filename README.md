@@ -1,7 +1,7 @@
 # springeasy
 [![Build](https://github.com/blue0121/springeasy/actions/workflows/maven.yml/badge.svg)](https://github.com/blue0121/springeasy/actions/workflows/maven.yml) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=blue0121_springeasy&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=blue0121_springeasy) [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=blue0121_springeasy&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=blue0121_springeasy) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=blue0121_springeasy&metric=coverage)](https://sonarcloud.io/summary/new_code?id=blue0121_springeasy)
 
-简化SpringBoot4开发，集成常用3pp，当前最新版本`4.0.1-111`
+简化SpringBoot4开发，集成常用3pp，当前最新版本`4.2.0-113`
 
 ## 功能/特性:
 - cache: 缓存接口, 并使用`Caffeine`实现内存缓存
@@ -15,9 +15,9 @@
 - validation: 使用`JSR-349: Bean Validation`验证数据, 也可以自定义验证: `@Mobile`, `@Phone`, `@Vin`, `@EnumIn`等
 
 ## 模块列表:
+- springeasy-parent: 可用作应用`maven``pom.xml`的父模块
 - springeasy-core: 常用工具, 不依赖SpringBoot
-- springeasy-spring: 用SpringBoot的自动装配定义常用配置, 包含对`funthin-core`的自动装配
-- springeasy-mybatis: 使用`MyBatis`访问数据库
+- springeasy-spring: 用SpringBoot的自动装配定义常用配置, 包含对`springeasy-core`的自动装配
 - springeasy-redis: 简化使用`Jedis`和`RedisTemplate`访问`Redis`, 集成`spring-cache`, `RedisPubSub`, 分布式锁
 
 ## 如何使用
@@ -35,7 +35,7 @@ mvn clean install -Drevision=4.0.1-111
 	<dependency>
 		<groupId>io.jutil</groupId>
 		<artifactId>springeasy-parent</artifactId>
-		<version>4.0.1-111</version>
+		<version>4.2.0-113</version>
 		<type>pom</type>
 		<scope>import</scope>
 	</dependency>
@@ -48,10 +48,6 @@ mvn clean install -Drevision=4.0.1-111
 	<dependency>
 		<groupId>io.jutil.springeasy</groupId>
 		<artifactId>springeasy-spring</artifactId>
-	</dependency>
-	<dependency>
-		<groupId>io.jutil.springeasy</groupId>
-		<artifactId>springeasy-mybatis</artifactId>
 	</dependency>
 	<dependency>
 		<groupId>io.jutil.springeasy</groupId>

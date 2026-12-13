@@ -63,9 +63,7 @@ class PageTest {
         Assertions.assertEquals("", page.toOrderByString(null));
 
         page.setSortIfAbsent(() -> new Sort("id"));
-        Assertions.assertEquals("ORDER BY id DESC",
-		        page.toOrderByString(null));
-        Assertions.assertEquals("ORDER BY eid DESC",
-		        page.toOrderByString(Map.of("id", "eid")));
+        Assertions.assertEquals("id DESC", page.toOrderByString(null));
+        Assertions.assertEquals("eid DESC", page.toOrderByString(Map.of("id", "eid")));
     }
 }

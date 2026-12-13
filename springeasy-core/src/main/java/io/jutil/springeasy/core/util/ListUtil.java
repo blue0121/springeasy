@@ -1,9 +1,7 @@
 package io.jutil.springeasy.core.util;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Function;
 
 /**
@@ -13,34 +11,45 @@ import java.util.function.Function;
 public class ListUtil {
 	private ListUtil() {}
 
-	public static <K, V> Map<K, V> toMap(List<V> entityList, Function<V, K> f) {
-		Map<K, V> map = new HashMap<>();
-		if (entityList == null || entityList.isEmpty()) {
-			return map;
+	@SafeVarargs
+	public static <T> List<T> mergeList(List<T>... lists) {
+		if (lists == null) {
+			return List.of();
 		}
-		for (V entity : entityList) {
-			if (entity == null) {
+		var count = count(lists);
+		List<T> mergedList = new ArrayList<>(count);
+		for (var list : lists) {
+			if (list == null || list.isEmpty()) {
 				continue;
 			}
-			K key = f.apply(entity);
-			map.put(key, entity);
+			mergedList.addAll(list);
 		}
-		return map;
+		return mergedList;
 	}
 
-	public static <K, V> Map<K, List<V>> groupMap(List<V> entityList, Function<V, K> f) {
-		Map<K, List<V>> map = new HashMap<>();
-		if (entityList == null || entityList.isEmpty()) {
-			return map;
+	public static int count(List<?> ... lists) {
+		int count = 0;
+		if (lists == null) {
+			return count;
 		}
-		for (V entity : entityList) {
-			if (entity == null) {
+		for (var list : lists) {
+			if (list == null || list.isEmpty()) {
 				continue;
 			}
-			var key = f.apply(entity);
-			var list = map.computeIfAbsent(key, k -> new ArrayList<>());
-			list.add(entity);
+			count += list.size();
 		}
-		return map;
+		return count;
+	}
+
+	public static <T, R> List<R> convertTo(List<T> list, Function<T, R> convertFunc) {
+		List<R> result = new ArrayList<>();
+		if (list == null || list.isEmpty()) {
+			return result;
+		}
+		AssertUtil.notNull(convertFunc, "convert function");
+		for (T t : list) {
+			result.add(convertFunc.apply(t));
+		}
+		return result;
 	}
 }

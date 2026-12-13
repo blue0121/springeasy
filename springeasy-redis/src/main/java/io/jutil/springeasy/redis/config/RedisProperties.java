@@ -25,18 +25,6 @@ public class RedisProperties implements PropertiesChecker {
 	private List<Subscriber> subscribers;
 
 
-
-	private String server;
-	private List<String> servers;
-	private RedisMode mode = RedisMode.SINGLE;
-	private String masterName;
-	private int database = 0;
-	private String password;
-	private int timeoutMillis;
-	private int subscriptionConnectionPoolSize;
-	private int connectionPoolSize;
-	private int retry;
-
 	@Override
 	public void check() {
 		PropertiesUtil.check(subscribers);

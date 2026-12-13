@@ -1,8 +1,8 @@
 package io.jutil.springeasy.test.container;
 
 import lombok.extern.slf4j.Slf4j;
-import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.containers.output.Slf4jLogConsumer;
+import org.testcontainers.mysql.MySQLContainer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,16 +12,17 @@ import java.util.Map;
  * @since 2025-06-10
  */
 @Slf4j
-public class MySQLTestContainer extends MySQLContainer<MySQLTestContainer> {
-	private static final String DOCKER_IMAGE = "mysql:9.5";
+public class MySQLTestContainer extends MySQLContainer {
+	private static final String DOCKER_IMAGE = "mysql:26.10";
 
-	public static final MySQLTestContainer CONTAINER = new MySQLTestContainer()
+	public static final MySQLTestContainer CONTAINER = (MySQLTestContainer) new MySQLTestContainer()
 			.withDatabaseName("test_db")
 			.withUsername("test_username")
 			.withPassword("test_password")
+			.withEnv("TZ", "Asia/Shanghai")
+			.withCommand("--default-time-zone=+08:00")
 			.withReuse(true)
-			.withLogConsumer(new Slf4jLogConsumer(log))
-			.withConfigurationOverride("mysql");
+			.withLogConsumer(new Slf4jLogConsumer(log));
 
 	static {
 		CONTAINER.start();

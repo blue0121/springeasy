@@ -73,4 +73,8 @@ public class Page {
     public void setSort(Sort sort) {
         this.sort = sort;
     }
+
+    public boolean isEmpty() {
+        return contents == null || contents.isEmpty();
+    }
 }

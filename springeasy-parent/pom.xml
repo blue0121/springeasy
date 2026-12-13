@@ -33,11 +33,6 @@
 			</dependency>
 			<dependency>
 				<groupId>io.jutil.springeasy</groupId>
-				<artifactId>springeasy-mybatis</artifactId>
-				<version>${revision}</version>
-			</dependency>
-			<dependency>
-				<groupId>io.jutil.springeasy</groupId>
 				<artifactId>springeasy-redis</artifactId>
 				<version>${revision}</version>
 			</dependency>

@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:5432
+    username: testuser
+    password: testpass
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/mysql/*.sql
+
+springeasy:
+  node:
+    machine-id: 100
+  executor:
+    enabled: true
+    configs:
+      - id: executor1
+        enabled: true
+        core-size: 1
+        queueCapacity: 0
+        max-size: 10
+      - id: executor2
+        enabled: true
+        core-size: 1
+        queueCapacity: 10
+        max-size: 10
+  mq:
+    enabled: true
+    type: db
+    keep-alive-sec: 60
+    pull-duration-sec: 1
+    purge-day: 7
+    pull-size: 10
+    max-retry-times: 1
+    retry-interval-sec: 1
+    consumers:
+      - id: testConsumer1
+        enabled: true
+        group: group1
+        topic: test_topic
+      - id: testConsumer2
+        enabled: true
+        group: group2
+        topic: test_topic
+        executor: executor2
+      - id: failedConsumer
+        enabled: true
+        group: failed_group
+        topic: failed_topic
+

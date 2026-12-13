@@ -1,8 +1,8 @@
 package io.jutil.springeasy.test.container;
 
 import lombok.extern.slf4j.Slf4j;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.containers.output.Slf4jLogConsumer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,13 +12,15 @@ import java.util.Map;
  * @since 2025-06-10
  */
 @Slf4j
-public class PostgreSQLTestContainer extends PostgreSQLContainer<PostgreSQLTestContainer> {
-	private static final String DOCKER_IMAGE = "postgres:18.1-alpine";
+public class PostgreSQLTestContainer extends PostgreSQLContainer {
+	private static final String DOCKER_IMAGE = "postgres:18-alpine";
 
-	public static final PostgreSQLTestContainer CONTAINER = new PostgreSQLTestContainer()
+	public static final PostgreSQLTestContainer CONTAINER = (PostgreSQLTestContainer) new PostgreSQLTestContainer()
 			.withDatabaseName("test_db")
 			.withUsername("test_username")
 			.withPassword("test_password")
+			.withEnv("TZ", "Asia/Shanghai")
+			.withCommand("postgres", "-c", "timezone=Asia/Shanghai")
 			.withReuse(true)
 			.withLogConsumer(new Slf4jLogConsumer(log));
 

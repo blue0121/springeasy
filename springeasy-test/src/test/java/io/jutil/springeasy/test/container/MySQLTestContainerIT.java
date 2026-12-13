@@ -1,5 +1,6 @@
 package io.jutil.springeasy.test.container;
 
+import io.jutil.springeasy.core.util.DateUtil;
 import io.jutil.springeasy.test.BaseTest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,11 +25,13 @@ class MySQLTestContainerIT implements MySQLTest, BaseTest {
 	void test() {
 		var id = 1;
 		var name = "blue";
-		var insertSql = "INSERT INTO uc_user (id, name) VALUES (?, ?)";
+		var insertSql = "INSERT INTO uc_user (id, name, create_time) VALUES (?, ?, NOW())";
 		jdbcTemplate.update(insertSql, id, name);
 
-		var selectSql = "SELECT name FROM uc_user WHERE id = ?";
-		var view = jdbcTemplate.queryForObject(selectSql, String.class, id);
-		Assertions.assertEquals(name, view);
+		var selectSql = "SELECT * FROM uc_user WHERE id = ?";
+		var view = jdbcTemplate.queryForObject(selectSql, UserEntity.ROW_MAPPER, id);
+		Assertions.assertEquals(id, view.getId());
+		Assertions.assertEquals(name, view.getName());
+		Assertions.assertTrue(DateUtil.equal(DateUtil.now(), view.getCreateTime()));
 	}
 }
