@@ -1,5 +1,6 @@
 package io.jutil.springeasy.core.convert;
 
+import io.jutil.springeasy.core.util.DateUtil;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.core.convert.converter.ConverterFactory;
 
@@ -7,7 +8,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.time.temporal.TemporalAccessor;
 import java.util.Date;
 
@@ -41,7 +41,7 @@ public class DateToLocalDateConverterFactory implements ConverterFactory<Date, T
 				return (T) instant;
 			}
 
-			var zoned = instant.atZone(ZoneId.systemDefault());
+			var zoned = instant.atZone(DateUtil.DEFAULT_TIME_ZONE);
 
 			if (clazz == LocalDate.class) {
 				return (T) zoned.toLocalDate();

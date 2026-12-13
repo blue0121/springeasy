@@ -1,7 +1,8 @@
 package io.jutil.springeasy.core.id;
 
+import io.jutil.springeasy.core.util.DateUtil;
+
 import java.time.LocalDate;
-import java.time.ZoneId;
 
 /**
  * @author Jin Zheng
@@ -26,7 +27,7 @@ class EpochOptions {
 
 
     long getEpochMillis() {
-        return epoch.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+        return epoch.atStartOfDay().atZone(DateUtil.DEFAULT_TIME_ZONE).toInstant().toEpochMilli();
     }
 
     LocalDate getEpoch() {

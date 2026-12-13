@@ -1,12 +1,12 @@
 package io.jutil.springeasy.core.codec;
 
 import io.jutil.springeasy.core.util.AssertUtil;
+import io.jutil.springeasy.core.util.DateUtil;
 import io.jutil.springeasy.core.util.NumberUtil;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.Date;
 
 /**
@@ -161,7 +161,7 @@ public class ByteArrayEncoder implements Encoder {
 			this.writeLong(Const.LEN_EMPTY);
 			return;
 		}
-		var instant = val.atZone(ZoneId.systemDefault()).toInstant();
+		var instant = val.atZone(DateUtil.DEFAULT_TIME_ZONE).toInstant();
 		this.writeLong(instant.toEpochMilli());
 	}
 

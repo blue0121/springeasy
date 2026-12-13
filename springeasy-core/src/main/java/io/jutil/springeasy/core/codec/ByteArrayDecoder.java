@@ -1,11 +1,11 @@
 package io.jutil.springeasy.core.codec;
 
+import io.jutil.springeasy.core.util.DateUtil;
 import io.jutil.springeasy.core.util.NumberUtil;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.Date;
 
 /**
@@ -161,7 +161,7 @@ public class ByteArrayDecoder implements Decoder {
 			return null;
 		}
 		var instant = Instant.ofEpochMilli(val);
-		return instant.atZone(ZoneId.systemDefault()).toLocalDateTime();
+		return instant.atZone(DateUtil.DEFAULT_TIME_ZONE).toLocalDateTime();
 	}
 
 	@Override
