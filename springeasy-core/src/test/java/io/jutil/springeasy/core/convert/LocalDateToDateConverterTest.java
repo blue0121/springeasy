@@ -21,7 +21,7 @@ class LocalDateToDateConverterTest extends ConverterTest {
     @Test
     void testLocalDateToDate() {
         this.verifyConvert(LocalDate.class, Date.class);
-        var localDate = LocalDate.now();
+        var localDate = LocalDate.now(DateUtil.DEFAULT_TIME_ZONE);
         var date = service.convert(localDate, Date.class);
         Assertions.assertNotNull(date);
         Assertions.assertEquals(localDate.toString(),
@@ -31,7 +31,7 @@ class LocalDateToDateConverterTest extends ConverterTest {
     @Test
     void testLocalTimeToDate() {
         this.verifyConvert(LocalTime.class, Date.class);
-        var localTime = LocalTime.now();
+        var localTime = LocalTime.now(DateUtil.DEFAULT_TIME_ZONE);
         var date = service.convert(localTime, Date.class);
         Assertions.assertNotNull(date);
         Assertions.assertEquals(localTime.format(TIME_FORMATTER),
@@ -41,7 +41,7 @@ class LocalDateToDateConverterTest extends ConverterTest {
     @Test
     void testLocalDateTimeToDate() {
         this.verifyConvert(LocalDateTime.class, Date.class);
-        var localDateTime = LocalDateTime.now();
+        var localDateTime = LocalDateTime.now(DateUtil.DEFAULT_TIME_ZONE);
         var date = service.convert(localDateTime, Date.class);
         Assertions.assertNotNull(date);
         Assertions.assertEquals(localDateTime.format(DATE_TIME_FORMATTER),
