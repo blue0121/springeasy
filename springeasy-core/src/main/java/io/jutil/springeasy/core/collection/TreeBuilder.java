@@ -45,7 +45,7 @@ public class TreeBuilder {
 	private static <T extends Item> void buildChildren(JSONObject obj,
 	                                                   Map<Long, List<T>> map,
 	                                                   Long parentId) {
-		var list = map.get(parentId);
+		var list = map.get(parentId == null ? ROOT_PARENT_ID : parentId);
 		var children = new JSONArray();
 		if (list == null || list.isEmpty()) {
 			return;

@@ -11,10 +11,9 @@ import java.net.http.HttpResponse;
  */
 @Slf4j
 abstract class AbstractResponse<T> implements Response<T> {
-
-	private int statusCode;
-	private HttpHeaders headers;
-	private T body;
+	private final int statusCode;
+	private final HttpHeaders headers;
+	private final T body;
 
 	AbstractResponse(HttpResponse<T> response) {
 		this.statusCode = response.statusCode();

@@ -18,7 +18,6 @@ class LongIdGeneratorTest {
 	void testLongId() {
 		var id = LongIdGenerator.nextId();
 		System.out.println(id);
-		Assertions.assertNotNull(id);
 		Assertions.assertTrue(id > 0);
 	}
 }

@@ -153,14 +153,15 @@ public abstract class BaseRowMapper<T> implements RowMapper<T> {
 		if (columnSet == null) {
 			synchronized (this) {
 				if (columnSet == null) {
-					columnSet = new HashSet<>();
+					Set<String> tmpSet = new HashSet<>();
 					var metadata = rs.getMetaData();
 					for (int i = 1; i <= metadata.getColumnCount(); i++) {
-						columnSet.add(metadata.getColumnName(i));
+						tmpSet.add(metadata.getColumnName(i));
 					}
 					if (log.isDebugEnabled()) {
-						log.debug("ResultSet columns: {}", columnSet);
+						log.debug("ResultSet columns: {}", tmpSet);
 					}
+					columnSet = tmpSet;
 				}
 			}
 		}

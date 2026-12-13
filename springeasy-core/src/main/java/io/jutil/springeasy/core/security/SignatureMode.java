@@ -1,9 +1,12 @@
 package io.jutil.springeasy.core.security;
 
+import lombok.Getter;
+
 /**
  * @author Jin Zheng
  * @since 2023-10-10
  */
+@Getter
 public enum SignatureMode {
 
     MD5_RSA("MD5WithRSA"),
@@ -43,13 +46,9 @@ public enum SignatureMode {
     ED_448("Ed448"),
     ;
 
-    private String key;
+    private final String key;
     SignatureMode(String key) {
         this.key = key;
-    }
-
-    public String getKey() {
-        return key;
     }
 
 }

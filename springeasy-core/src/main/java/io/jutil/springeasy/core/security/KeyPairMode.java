@@ -1,9 +1,12 @@
 package io.jutil.springeasy.core.security;
 
+import lombok.Getter;
+
 /**
  * @author Jin Zheng
  * @since 2023-10-10
  */
+@Getter
 public enum KeyPairMode {
     RSA("RSA", 2048),
     RSA_2048("RSA", 2048),
@@ -25,19 +28,12 @@ public enum KeyPairMode {
     ED_448("Ed448", 0),
     ;
 
-    private String key;
-    private int size;
+    private final String key;
+    private final int size;
 
     KeyPairMode(String key, int size) {
         this.key = key;
         this.size = size;
     }
 
-    public String getKey() {
-        return key;
-    }
-
-    public int getSize() {
-        return size;
-    }
 }

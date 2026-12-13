@@ -12,7 +12,7 @@ public enum RemovalCause {
 	SIZE(true),
 	;
 
-	private boolean evicted;
+	private final boolean evicted;
 
 	RemovalCause(boolean evicted) {
 		this.evicted = evicted;

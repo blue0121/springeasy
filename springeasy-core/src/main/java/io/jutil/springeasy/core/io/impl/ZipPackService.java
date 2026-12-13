@@ -8,9 +8,12 @@ import io.jutil.springeasy.core.util.FileUtil;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Enumeration;
+import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
@@ -61,36 +64,58 @@ public class ZipPackService implements PackService {
 	}
 
 	@Override
-	@SuppressWarnings("java:S5042")
 	public void unpack(String packPath, String unpackPath) throws PackException {
 		AssertUtil.notEmpty(packPath, "Pack path");
 		AssertUtil.notEmpty(unpackPath, "Unpack path");
-		var target = this.buildPath(false, rootPath, packPath);
-		var unzip = this.buildPath(true, rootPath, unpackPath);
+
+		Path target = this.buildPath(false, rootPath, packPath);
+		Path unzipRoot = this.buildPath(true, rootPath, unpackPath);
+
 		if (!Files.exists(target)) {
 			throw new PackException(packPath + " is not exists");
 		}
 
-		try (var zip = new ZipFile(target.toFile())) {
-			var entries = zip.entries();
+		// 规范化目标根目录，防止后续比较出问题
+		Path normalizedUnzipRoot;
+		try {
+			normalizedUnzipRoot = unzipRoot.toAbsolutePath().normalize();
+		} catch (Exception e) {
+			throw new PackException("Invalid unpack path", e);
+		}
+
+		try (ZipFile zip = new ZipFile(target.toFile())) {
+			Enumeration<? extends ZipEntry> entries = zip.entries();
 			while (entries.hasMoreElements()) {
-				var entry = entries.nextElement();
-				var name = entry.getName();
+				ZipEntry entry = entries.nextElement();
+				String name = entry.getName();
+
+				// 计算最终路径并规范化
+				Path dest = normalizedUnzipRoot.resolve(name).normalize();
+
+				// 关键防护：目标必须仍在 unzip 根目录下
+				if (!dest.startsWith(normalizedUnzipRoot)) {
+					throw new PackException("Zip Slip detected, entry outside target dir: " + name);
+				}
+
 				if (entry.isDirectory()) {
-					var dir = FileUtil.buildPath(false, unzip.toString(), name);
-					if (!Files.exists(dir)) {
-						Files.createDirectories(dir);
+					if (!Files.exists(dest)) {
+						Files.createDirectories(dest);
 					}
 				} else {
-					var file = FileUtil.buildPath(true, unzip.toString(), name);
-					try (var in = zip.getInputStream(entry)) {
-						Files.copy(in, file, StandardCopyOption.REPLACE_EXISTING);
+					// 确保父目录存在
+					Path parent = dest.getParent();
+					if (parent != null && !Files.exists(parent)) {
+						Files.createDirectories(parent);
+					}
+					try (InputStream in = zip.getInputStream(entry)) {
+						Files.copy(in, dest, StandardCopyOption.REPLACE_EXISTING);
 					}
 				}
 			}
 		} catch (IOException e) {
 			throw new PackException(e);
 		}
+
 		log.info("Extract zip file: {}", packPath);
 	}
 

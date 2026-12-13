@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentMap;
 public class ConcurrentHashSet<E> extends AbstractSet<E> {
 	private static final Object PRESENT = new Object();
 
-	private ConcurrentMap<E, Object> map;
+	private final ConcurrentMap<E, Object> map;
 
 	public ConcurrentHashSet() {
 		map = new ConcurrentHashMap<>();

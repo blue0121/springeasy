@@ -19,6 +19,7 @@ public class PasswordUtil {
 		return digest.digestToHex(src);
 	}
 
+	@SuppressWarnings("javabugs:S2259")
 	public static boolean verify(String password, String salt, String encrypted) {
 		return encrypt(password, salt).equals(encrypted);
 	}

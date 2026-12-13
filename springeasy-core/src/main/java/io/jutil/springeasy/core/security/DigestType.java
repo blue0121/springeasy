@@ -1,9 +1,12 @@
 package io.jutil.springeasy.core.security;
 
+import lombok.Getter;
+
 /**
  * @author Jin Zheng
  * @since 2023-10-10
  */
+@Getter
 public enum DigestType {
 
 	MD5("MD5"),
@@ -19,12 +22,9 @@ public enum DigestType {
 	SHA3_512("SHA3-512"),
 	;
 
-	private String key;
+	private final String key;
 	DigestType(String key) {
 		this.key = key;
 	}
 
-	public String getKey() {
-		return key;
-	}
 }

@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 @Slf4j
 class HashMultiMap<K, V> extends AbstractMultiMap<K, V> {
-	private Class<?> mapType;
+	private final Class<?> mapType;
 
 	HashMultiMap(Map<K, Set<V>> map) {
 		AssertUtil.notNull(map, "Map");

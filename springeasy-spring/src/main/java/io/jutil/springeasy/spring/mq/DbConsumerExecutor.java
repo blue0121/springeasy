@@ -81,13 +81,16 @@ public class DbConsumerExecutor {
 		}
 		var queue = queueMap.get(topic);
 		for (var subscription : subscriptionList) {
-			queue.offer(subscription);
-			statistics.increment();
-			dbRenewScheduler.startRenew(subscription.getId());
+			if (queue.offer(subscription)) {
+				statistics.increment();
+				dbRenewScheduler.startRenew(subscription.getId());
+			}
 		}
-		var thread = new DbConsumerThread(dbRenewScheduler, statistics, messageService, listener,
-				queue, null, retryIntervalSec, maxRetryTimes);
-		new Thread(thread).start();
+		if (!queue.isEmpty()) {
+			var thread = new DbConsumerThread(dbRenewScheduler, statistics, messageService, listener,
+					queue, null, retryIntervalSec, maxRetryTimes);
+			new Thread(thread).start();
+		}
 	}
 
 }

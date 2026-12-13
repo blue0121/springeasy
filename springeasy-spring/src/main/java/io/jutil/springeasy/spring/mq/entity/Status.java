@@ -16,8 +16,8 @@ public enum Status implements Dict {
 
 	;
 
-	private int code;
-	private String label;
+	private final int code;
+	private final String label;
 
 	Status(int code, String label) {
 		this.code = code;

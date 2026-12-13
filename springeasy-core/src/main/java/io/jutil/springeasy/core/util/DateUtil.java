@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
@@ -17,6 +18,8 @@ import java.util.Date;
  */
 @Slf4j
 public class DateUtil {
+	public static ZoneId DEFAULT_TIME_ZONE = ZoneId.of("Asia/Shanghai");
+
 	public static final DateTimeFormatter DATE_TIME_FORMATTER =
 			DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
@@ -33,7 +36,7 @@ public class DateUtil {
 	}
 
 	public static LocalDateTime now(TemporalUnit unit) {
-		var now = LocalDateTime.now();
+		var now = LocalDateTime.now(DEFAULT_TIME_ZONE);
 		return now.truncatedTo(unit);
 	}
 

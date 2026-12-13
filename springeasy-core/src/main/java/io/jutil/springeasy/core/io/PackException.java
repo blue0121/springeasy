@@ -15,4 +15,8 @@ public class PackException extends RuntimeException {
 		super(cause);
 	}
 
+	public PackException(String message, Throwable cause) {
+		super(message, cause);
+	}
+
 }

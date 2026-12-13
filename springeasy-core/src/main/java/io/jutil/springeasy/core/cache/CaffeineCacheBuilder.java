@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
  */
 @SuppressWarnings("javaarchitecture:S7027")
 class CaffeineCacheBuilder implements CacheBuilder {
-	private Caffeine<Object, Object> caffeine = Caffeine.newBuilder();
+	private final Caffeine<Object, Object> caffeine = Caffeine.newBuilder();
 
 
 	@Override
