@@ -11,6 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalUnit;
 import java.util.Date;
+import java.util.TimeZone;
 
 /**
  * @author Jin Zheng
@@ -91,6 +92,7 @@ public class DateUtil {
 
 		AssertUtil.notEmpty(pattern, "Pattern");
 		var format = new SimpleDateFormat(pattern);
+		format.setTimeZone(TimeZone.getTimeZone(DEFAULT_TIME_ZONE));
 		return format.format(date);
 	}
 
