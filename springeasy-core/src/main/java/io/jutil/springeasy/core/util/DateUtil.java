@@ -72,6 +72,7 @@ public class DateUtil {
 
 		AssertUtil.notEmpty(pattern, "Pattern");
 		var format = new SimpleDateFormat(pattern);
+		format.setTimeZone(TimeZone.getTimeZone(DEFAULT_TIME_ZONE));
 		try {
 			return format.parse(text);
 		}
