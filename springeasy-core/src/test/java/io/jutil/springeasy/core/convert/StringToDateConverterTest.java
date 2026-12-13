@@ -29,7 +29,7 @@ class StringToDateConverterTest extends ConverterTest {
         var str = "2023-01-01";
         var date = service.convert(str, java.sql.Date.class);
         Assertions.assertNotNull(date);
-        Assertions.assertEquals(str, date.toString());
+        Assertions.assertEquals(str, DateUtil.format(date, DATE_FORMAT));
     }
 
     @Test
@@ -38,7 +38,7 @@ class StringToDateConverterTest extends ConverterTest {
         var str = "12:01:30";
         var time = service.convert(str, Time.class);
         Assertions.assertNotNull(time);
-        Assertions.assertEquals(str, time.toString());
+        Assertions.assertEquals(str, DateUtil.format(time, TIME_FORMAT));
     }
 
     @Test
