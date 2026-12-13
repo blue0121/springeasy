@@ -2,6 +2,7 @@ package io.jutil.springeasy.test.container;
 
 import io.jutil.springeasy.core.util.DateUtil;
 import io.jutil.springeasy.test.BaseTest;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
  * @author Jin Zheng
  * @since 2025-07-12
  */
+@Slf4j
 class MySQLTestContainerIT implements MySQLTest, BaseTest {
 	@Autowired
 	JdbcTemplate jdbcTemplate;
@@ -32,6 +34,8 @@ class MySQLTestContainerIT implements MySQLTest, BaseTest {
 		var view = jdbcTemplate.queryForObject(selectSql, UserEntity.ROW_MAPPER, id);
 		Assertions.assertEquals(id, view.getId());
 		Assertions.assertEquals(name, view.getName());
-		Assertions.assertTrue(DateUtil.equal(DateUtil.now(), view.getCreateTime()));
+		var now = DateUtil.now();
+		log.info("currentTime, java: {}, mysql: {}", now, view.getCreateTime());
+		Assertions.assertTrue(DateUtil.equal(now, view.getCreateTime()));
 	}
 }

@@ -20,7 +20,8 @@ public class MySQLTestContainer extends MySQLContainer {
 			.withUsername("test_username")
 			.withPassword("test_password")
 			.withEnv("TZ", "Asia/Shanghai")
-			.withCommand("--default-time-zone=+08:00")
+			.withCommand("--default-time-zone=Asia/Shanghai")
+			.withUrlParam("serverTimezone", "Asia/Shanghai")
 			.withReuse(true)
 			.withLogConsumer(new Slf4jLogConsumer(log));
 
