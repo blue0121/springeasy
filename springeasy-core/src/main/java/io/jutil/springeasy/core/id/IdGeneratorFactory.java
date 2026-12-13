@@ -2,6 +2,8 @@ package io.jutil.springeasy.core.id;
 
 import io.jutil.springeasy.core.cache.Singleton;
 
+import java.util.UUID;
+
 /**
  * @author Jin Zheng
  * @since 2023-10-28
@@ -9,14 +11,6 @@ import io.jutil.springeasy.core.cache.Singleton;
 public class IdGeneratorFactory {
 
 	private IdGeneratorFactory() {
-	}
-
-	public static String string20() {
-		var id = Singleton.get(String20IdGenerator.class, k -> {
-			var options = new EpochOptions();
-			return new String20IdGenerator(options);
-		});
-		return id.generate();
 	}
 
 	public static Long longId() {
@@ -32,8 +26,14 @@ public class IdGeneratorFactory {
 		return id.generate();
 	}
 
-	public static String uuid() {
+	public static UUID uuid() {
 		var id = Singleton.get(UuidGenerator.class, k -> new UuidGenerator());
+		return id.generate();
+	}
+
+	public static UUID uuid(long nodeId) {
+		var param = UuidGenerator.class.getName() + nodeId;
+		var id = Singleton.get(param, k -> new UuidGenerator(nodeId));
 		return id.generate();
 	}
 }

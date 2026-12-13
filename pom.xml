@@ -171,6 +171,7 @@
 				<configuration>
 					<excludes>
 						<exclude>**/*IT.java</exclude>
+						<argLine>-Duser.timezone=UTC</argLine>
 					</excludes>
 				</configuration>
 			</plugin>
@@ -215,6 +216,7 @@
 						<configuration combine.self="override">
 							<includes>
 								<include>**/*.java</include>
+								<argLine>-Duser.timezone=UTC</argLine>
 							</includes>
 						</configuration>
 					</plugin>

@@ -1,34 +1,40 @@
 package io.jutil.springeasy.core.id;
 
-import io.jutil.springeasy.core.codec.Uuid;
-import io.jutil.springeasy.core.util.ByteUtil;
-import io.jutil.springeasy.core.util.NetworkUtil;
+import java.security.SecureRandom;
+import java.util.UUID;
 
 /**
  * @author Jin Zheng
- * @since 2024-05-09
+ * @since 2026-12-13
  */
-class UuidGenerator extends AbstractIdGenerator<String> {
-	private static final int SEQUENCE_BITS = 16;
-	private final byte[] addr;
+class UuidGenerator extends AbstractIdGenerator<UUID> {
+	private static final SecureRandom RANDOM = new SecureRandom();
+	private static final long NODE_ID_MASK = 0x3FFFFFFFFFFFFFFFL;
+
+	private final long nodeId;
 
 	UuidGenerator() {
-		super(SEQUENCE_BITS);
-		this.addr = ByteUtil.mask(NetworkUtil.getHardwareAddress());
+		this(RANDOM.nextLong() & NODE_ID_MASK);
 	}
 
-	@Override
-	public synchronized String generate() {
-		var id = new byte[16];
-		System.arraycopy(addr, 0, id, 0, 6);
-		this.generateTimestamp(id);
-		return Uuid.encode(id);
+	UuidGenerator(long nodeId) {
+		super(12);
+		if ((nodeId & ~NODE_ID_MASK) != 0) {
+			throw new IllegalArgumentException("Invalid node ID");
+		}
+		this.nodeId = nodeId;
 	}
 
-	private synchronized void generateTimestamp(byte[] id) {
+	public synchronized UUID generate() {
 		this.generateSequence();
-		this.writeLong(id, lastTimestamp, 6, 8);
-		id[14] = (byte) ((sequence >> 8) & 0xff);
-		id[15] = (byte) (sequence & 0xff);
+
+		// 48-bit timestamp | 4-bit version | 12-bit counter
+		long msb = (lastTimestamp << 16) | 0x7000L | sequence;
+
+		// 2-bit variant | 62-bit node ID
+		long lsb = 0x8000000000000000L | nodeId;
+
+		return new UUID(msb, lsb);
 	}
+
 }

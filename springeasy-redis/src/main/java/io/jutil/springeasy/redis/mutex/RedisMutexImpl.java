@@ -5,6 +5,7 @@ import io.jutil.springeasy.core.util.WaitUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.RedisScript;
+import org.springframework.data.redis.core.types.Expiration;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -67,8 +68,8 @@ class RedisMutexImpl implements RedisMutex {
 
 	@Override
 	public boolean tryLock() {
-		var success = redisTemplate.opsForValue().setIfAbsent(key, instanceId,
-				expireSec, TimeUnit.SECONDS);
+		var expiration = Expiration.seconds(expireSec);
+		var success = redisTemplate.boundValueOps(key).setIfAbsent(instanceId, expiration);
 		if (!Boolean.TRUE.equals(success)) {
 			return false;
 		}
