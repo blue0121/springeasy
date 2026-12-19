@@ -20,7 +20,7 @@ public class PostgreSQLTestContainer extends PostgreSQLContainer {
 			.withUsername("test_username")
 			.withPassword("test_password")
 			.withEnv("TZ", "Asia/Shanghai")
-			.withCommand("postgres", "-c", "timezone=+08:00")
+			.withCommand("postgres", "-c", "timezone=Asia/Shanghai")
 			.withReuse(true)
 			.withLogConsumer(new Slf4jLogConsumer(log));
 

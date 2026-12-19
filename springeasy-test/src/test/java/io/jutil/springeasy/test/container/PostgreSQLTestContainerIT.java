@@ -1,7 +1,7 @@
 package io.jutil.springeasy.test.container;
 
-import io.jutil.springeasy.core.util.DateUtil;
 import io.jutil.springeasy.test.BaseTest;
+import io.jutil.springeasy.test.util.DateUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

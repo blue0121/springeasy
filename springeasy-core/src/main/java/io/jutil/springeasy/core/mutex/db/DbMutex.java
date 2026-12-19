@@ -52,6 +52,9 @@ class DbMutex implements Mutex {
 	}
 
 	private boolean existsInSet() {
+		if (jobIdSet == null || jobIdSet.isEmpty()) {
+			return false;
+		}
 		return jobIdSet.contains(jobId);
 	}
 

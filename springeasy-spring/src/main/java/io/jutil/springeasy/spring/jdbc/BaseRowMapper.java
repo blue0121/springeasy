@@ -68,11 +68,7 @@ public abstract class BaseRowMapper<T> implements RowMapper<T> {
 		if (this.notExistColumn(rs, column)) {
 			return null;
 		}
-		var date = rs.getDate(column);
-		if (date == null) {
-			return null;
-		}
-		return date.toLocalDate();
+		return rs.getObject(column, LocalDate.class);
 	}
 
 	protected @Nullable LocalTime getLocalTime(@NonNull ResultSet rs, @NonNull String column)
@@ -80,11 +76,7 @@ public abstract class BaseRowMapper<T> implements RowMapper<T> {
 		if (this.notExistColumn(rs, column)) {
 			return null;
 		}
-		var date = rs.getTime(column);
-		if (date == null) {
-			return null;
-		}
-		return date.toLocalTime();
+		return rs.getObject(column, LocalTime.class);
 	}
 
 	protected @Nullable LocalDateTime getLocalDateTime(@NonNull ResultSet rs,
@@ -92,11 +84,7 @@ public abstract class BaseRowMapper<T> implements RowMapper<T> {
 		if (this.notExistColumn(rs, column)) {
 			return null;
 		}
-		var date = rs.getTimestamp(column);
-		if (date == null) {
-			return null;
-		}
-		return date.toLocalDateTime();
+		return rs.getObject(column, LocalDateTime.class);
 	}
 
 	@SuppressWarnings("unchecked")

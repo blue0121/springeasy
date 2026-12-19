@@ -33,6 +33,7 @@ public class DbMutexFactory implements MutexFactory {
 		this.sqlExecutor = new SqlExecutor(dataSource, table);
 		this.sqlExecutor.createTable();
 		this.instanceId = UUID.randomUUID().toString();
+		this.init();
 	}
 
 	@Override
@@ -65,14 +66,14 @@ public class DbMutexFactory implements MutexFactory {
 	public void init() {
 		AssertUtil.nonNegative(keepAliveSec, "KeepAliveSecond");
 		AssertUtil.nonNegative(expireSec, "ExpireSecond");
-		AssertUtil.notEmpty(jobIdList, "Job Id");
 		AssertUtil.notEmpty(instanceId, "Instance Id");
 		this.scheduler = new DbRenewScheduler(sqlExecutor, instanceId,
 				keepAliveSec, expireSec);
-
-		for (var jobId : jobIdList) {
-			var mutex = this.createMutex(jobId);
-			mutexMap.put(jobId, mutex);
+		if (jobIdList != null && !jobIdList.isEmpty()) {
+			for (var jobId : jobIdList) {
+				var mutex = this.createMutex(jobId);
+				mutexMap.put(jobId, mutex);
+			}
 		}
 	}
 

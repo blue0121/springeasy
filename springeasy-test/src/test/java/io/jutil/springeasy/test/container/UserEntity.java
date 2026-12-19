@@ -28,12 +28,7 @@ public class UserEntity {
 			var entity = new UserEntity();
 			entity.setId(rs.getInt("id"));
 			entity.setName(rs.getString("name"));
-
-			var createTime = rs.getTimestamp("create_time");
-			if (createTime != null) {
-				entity.setCreateTime(createTime.toLocalDateTime());
-			}
-
+			entity.setCreateTime(rs.getObject("create_time", LocalDateTime.class));
 			return entity;
 		}
 	}

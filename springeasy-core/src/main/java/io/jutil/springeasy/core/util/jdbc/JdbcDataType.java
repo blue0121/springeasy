@@ -34,12 +34,12 @@ public class JdbcDataType {
 			return;
 		}
 		switch (value) {
-			case LocalDate date -> ps.setDate(i, Date.valueOf(date));
-			case LocalTime time -> ps.setTime(i, Time.valueOf(time));
-			case LocalDateTime dateTime -> ps.setTimestamp(i, Timestamp.valueOf(dateTime));
+			case LocalDate date -> ps.setObject(i, date);
+			case LocalTime time -> ps.setObject(i, time);
+			case LocalDateTime dateTime -> ps.setObject(i, dateTime);
 			case Date date -> ps.setDate(i, date);
 			case Time time -> ps.setTime(i, time);
-			case Timestamp timestamp -> ps.setTimestamp(i,timestamp);
+			case Timestamp timestamp -> ps.setTimestamp(i, timestamp);
 			case Dict dict -> ps.setInt(i, dict.getCode());
 			case JSONObject object -> this.setJson(ps, i, object.toString());
 			case JSONArray array -> this.setJson(ps, i, array.toString());

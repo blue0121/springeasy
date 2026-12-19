@@ -3,6 +3,9 @@ package io.jutil.springeasy.core.mutex.db;
 import io.jutil.springeasy.core.util.AssertUtil;
 import io.jutil.springeasy.core.util.DateUtil;
 import io.jutil.springeasy.core.util.StringUtil;
+import io.jutil.springeasy.core.util.jdbc.DatabaseProduct;
+import io.jutil.springeasy.core.util.jdbc.DatabaseUtil;
+import io.jutil.springeasy.core.util.jdbc.InsertSql;
 import io.jutil.springeasy.core.util.jdbc.Jdbc;
 import lombok.extern.slf4j.Slf4j;
 
@@ -11,10 +14,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.text.MessageFormat;
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -28,35 +29,53 @@ class SqlExecutor {
 	public static final int STOPPED = 0;
 	public static final int RUNNING = 1;
 
+	private static final String MYSQL = """
+			CREATE TABLE IF NOT EXISTS {0} (
+                job_id                      varchar(50)        primary key,
+                instance_id                 varchar(40)        not null,
+                status                      tinyint            not null,
+                expire_time                 datetime           not null
+            )""";
+	private static final String POSTGRESQL = """
+			CREATE TABLE IF NOT EXISTS {0} (
+                job_id                      varchar(50)        primary key,
+                instance_id                 varchar(40)        not null,
+                status                      int2               not null,
+                expire_time                 timestamp(0)       not null
+            )""";
+
 	private final DataSource dataSource;
 	private final String table;
+	private final DatabaseProduct databaseProduct;
 
 	SqlExecutor(DataSource dataSource, String table) {
 		AssertUtil.notNull(dataSource, "DataSource");
 		AssertUtil.notEmpty(table, "Table");
 		this.dataSource = dataSource;
 		this.table = table;
+		this.databaseProduct = DatabaseUtil.getDatabaseInfo(dataSource).product();
 	}
 
 	void createTable() {
-		var sql = MessageFormat.format("""
-                CREATE TABLE IF NOT EXISTS {0} (
-                    job_id                      varchar(50)        primary key,
-                    instance_id                 varchar(40)        not null,
-                    status                      int2               not null,
-                    expire_time                 timestamp(0)       not null
-                )""", table);
+		String sql = null;
+		if (databaseProduct == DatabaseProduct.MYSQL) {
+			sql = MessageFormat.format(MYSQL, table);
+		} else {
+			sql = MessageFormat.format(POSTGRESQL, table);
+		}
 		this.update(sql);
 		log.info("Initialize table: {}", table);
 	}
 
 	void init(String jobId, String instanceId) {
-		var sql = MessageFormat.format("""
-                insert into {0} (job_id, instance_id, status, expire_time) \
-                 values (?, ?, ?, ?)""", table);
-		var now = DateUtil.now(ChronoUnit.SECONDS);
+		var insertSql = new InsertSql(table, databaseProduct);
+		insertSql.addValue("job_id", jobId);
+		insertSql.addValue("instance_id", instanceId);
+		insertSql.addValue("status", STOPPED);
+		insertSql.addValue("expire_time", DateUtil.now());
 		try {
-			this.update(sql, jobId, instanceId, STOPPED, Timestamp.valueOf(now));
+			var rs = this.update(insertSql.toSql(), insertSql.toParameters());
+			log.debug("Init mutex, jobId: {}, instanceId: {}, result: {}", jobId, instanceId, rs > 0);
 		} catch (Exception e) {
 			log.warn("Job exists, id: {}, error: {}", jobId, e.getMessage());
 		}
@@ -71,14 +90,14 @@ class SqlExecutor {
                 update {0} set instance_id=?, expire_time=?, status=? \
                  where job_id=? and instance_id=?""", table);
 
-		var now = DateUtil.now(ChronoUnit.SECONDS);
+		var now = DateUtil.now();
 		var oldInstanceId = this.query(query, jobId, instanceId, STOPPED,
-				Timestamp.valueOf(now));
+				now);
 		if (oldInstanceId == null || oldInstanceId.isEmpty()) {
 			return false;
 		}
 
-		int rs = this.update(update, instanceId, Timestamp.valueOf(expireTime), RUNNING,
+		int rs = this.update(update, instanceId, expireTime, RUNNING,
 				jobId, oldInstanceId);
 		return rs > 0;
 	}
@@ -100,7 +119,7 @@ class SqlExecutor {
                  where job_id in ({1}) and instance_id=?""",
 				table, StringUtil.repeat("?", jobIds.size(), ","));
 		List<Object> paramList = new ArrayList<>();
-		paramList.add(Timestamp.valueOf(expireTime));
+		paramList.add(expireTime);
 		paramList.addAll(jobIds);
 		paramList.add(instanceId);
 		this.update(sql, paramList.toArray());
