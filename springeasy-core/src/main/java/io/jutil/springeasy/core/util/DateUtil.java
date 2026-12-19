@@ -6,7 +6,6 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalUnit;
@@ -19,7 +18,7 @@ import java.util.TimeZone;
  */
 @Slf4j
 public class DateUtil {
-	public static ZoneId DEFAULT_TIME_ZONE = ZoneId.of("Asia/Shanghai");
+	public static ZoneId DEFAULT_TIME_ZONE = ZoneId.systemDefault();
 
 	public static final DateTimeFormatter DATE_TIME_FORMATTER =
 			DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -29,8 +28,6 @@ public class DateUtil {
 
 	/**
 	 * 当前时间，精确到秒
-	 *
-	 * @return
 	 */
 	public static LocalDateTime now() {
 		return now(ChronoUnit.SECONDS);
@@ -49,8 +46,8 @@ public class DateUtil {
 
 	@SuppressWarnings("java:S1221")
 	public static boolean equal(LocalDateTime time1, LocalDateTime time2, int value, TemporalUnit unit) {
-		var ts1 = time1.toInstant(ZoneOffset.UTC).toEpochMilli();
-		var ts2 = time2.toInstant(ZoneOffset.UTC).toEpochMilli();
+		var ts1 = time1.atZone(DEFAULT_TIME_ZONE).toInstant().toEpochMilli();
+		var ts2 = time2.atZone(DEFAULT_TIME_ZONE).toInstant().toEpochMilli();
 		return equal(ts1, ts2, value, unit);
 	}
 
